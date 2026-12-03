@@ -4,19 +4,19 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rows = [
-  { title: 'CLASSICI PER INIZIARE', lines: ['Negroni, Old Fashioned, Dry Martini,', 'Manhattan, Daiquiri e molti altri', 'classici per iniziare.'] },
-  { title: 'CLASSICI STORICI', lines: ['Sidecar, Aviation, Sazerac,', 'Boulevardier, French 75 e molte altre', 'ricette storiche.'] },
-  { title: 'COCKTAIL BRASILIANI', lines: ['Caipirinha, Caipiroska, batida, Rabo', 'de Galo e molti altri sapori del Brasile.'] },
-  { title: 'COCKTAIL CARAIBICI', lines: ['Mojito, Piña Colada, Mai Tai,', 'Hurricane e molti altri classici con', 'rum e frutta tropicale.'] },
-  { title: 'TIKI E SAPORI TROPICALI', lines: ['Zombie, Painkiller, Jungle Bird e molte', 'altre miscele tiki con spezie, frutta e', 'rum.'] },
-  { title: 'LONG DRINK E FRIZZANTI', lines: ['Gin Tonic, Moscow Mule, Dark &', 'Stormy, Paloma e molti altri drink', 'lunghi e frizzanti.'] },
-  { title: 'SPRITZ E APERITIVI', lines: ['Aperol Spritz, Campari Tonic,', 'Garibaldi, Hugo Spritz e molti altri', 'aperitivi.'] },
-  { title: 'COCKTAIL D’AUTORE', lines: ['Combinazioni contemporanee con', 'ingredienti, tecniche e presentazioni', 'originali: tante idee da scoprire.'] },
-  { title: 'NUOVI CLASSICI', lines: ['Penicillin, Paper Plane, Naked &', 'Famous e molte altre ricette moderne.'] },
-  { title: 'CREMOSI E CAFFÈ', lines: ['Espresso Martini, White Russian,', 'Alexander e molti altri drink cremosi', 'o al caffè.'] },
-  { title: 'SHOT E FESTE', lines: ['B-52, Kamikaze, Lemon Drop e molti', 'altri shot per feste e occasioni', 'speciali.'] },
-  { title: 'COCKTAIL ANALCOLICI', lines: ['Virgin Mojito, NoGroni botanico e', 'molte altre idee senza alcol.'] },
-  { title: 'COLLEZIONE MODERNA', lines: ['Una ricca raccolta di ricette', 'contemporanee e nuove', 'interpretazioni per la carta cocktail di', 'oggi.'] },
+  { title: 'CLASSICS TO GET STARTED', lines: ['Negroni, Old Fashioned, Dry Martini,', 'Manhattan, Daiquiri, and more favorites.'] },
+  { title: 'TIMELESS CLASSICS', lines: ['Sidecar, Aviation, Sazerac,', 'Boulevardier, French 75, and more.'] },
+  { title: 'BRAZILIAN COCKTAILS', lines: ['Caipirinha, Caipiroska, batida, Rabo', 'de Galo, and Brazilian favorites.'] },
+  { title: 'CARIBBEAN COCKTAILS', lines: ['Mojito, Piña Colada, Mai Tai,', 'Hurricane, rum, and tropical fruit.'] },
+  { title: 'TIKI & TROPICAL FAVORITES', lines: ['Zombie, Painkiller, Jungle Bird, and more.', 'Tiki cocktails with spices, fruit, and rum.'] },
+  { title: 'TALL & BUBBLY DRINKS', lines: ['Gin and Tonic, Moscow Mule, Dark and', 'Stormy, and Paloma.'] },
+  { title: 'SPRITZES & APERITIFS', lines: ['Aperol Spritz, Campari Tonic,', 'Garibaldi, Hugo Spritz, and more aperitifs.'] },
+  { title: 'SIGNATURE COCKTAILS', lines: ['Modern combinations featuring', 'creative ingredients, techniques, and', 'presentations to explore.'] },
+  { title: 'MODERN CLASSICS', lines: ['Penicillin, Paper Plane, Naked &', 'Famous and many more modern recipes.'] },
+  { title: 'CREAMY & COFFEE COCKTAILS', lines: ['Espresso Martini, White Russian,', 'Alexander, creamy favorites, and coffee cocktails.'] },
+  { title: 'PARTY SHOTS', lines: ['B-52, Kamikaze, Lemon Drop, and more', 'shots for parties and special occasions.'] },
+  { title: 'ZERO-PROOF COCKTAILS', lines: ['Virgin Mojitos, botanical NoGronis,', 'and refreshing alcohol-free favorites.'] },
+  { title: 'THE MODERN COLLECTION', lines: ['Contemporary recipes and fresh', 'takes on today’s cocktail menu.'] },
 ];
 
 const escapeXml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -36,7 +36,7 @@ const rowSvg = rows.map((row, index) => {
     <image x="70" y="${y}" width="250" height="320" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${cover}"/>
     <rect x="365" y="${y + 62}" width="43" height="3" fill="#bd6914"/>
     <text x="429" y="${y + 73}" font-family="Impact, Arial Narrow, sans-serif" font-size="28" fill="#985009">VOLUME ${String(index + 1).padStart(2, '0')}</text>
-    <text x="370" y="${y + 132}" font-family="Impact, Arial Narrow, sans-serif" font-size="44" fill="#17120f">${escapeXml(row.title)}</text>
+    <text x="370" y="${y + 132}" font-family="Impact, Arial Narrow, sans-serif" font-size="34" fill="#17120f">${escapeXml(row.title)}</text>
     <g font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#1d1712">${lines}</g>
     <rect x="70" y="${y + 329}" width="918" height="2" fill="#ca8c5e" opacity=".28"/>`;
 }).join('\n');
@@ -63,16 +63,16 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.
   <ellipse cx="529" cy="260" rx="550" ry="500" fill="url(#glow)"/>
   <rect width="1058" height="150" fill="url(#previousEdge)" mask="url(#topEdgeMask)"/>
   <rect y="${height - 150}" width="1058" height="150" fill="url(#nextEdge)" mask="url(#bottomEdgeMask)"/>
-  <text x="529" y="82" font-family="Impact, Arial Narrow, sans-serif" font-size="29" text-anchor="middle" fill="#99510d">IL KIT COMPLETO</text>
+  <text x="529" y="82" font-family="Impact, Arial Narrow, sans-serif" font-size="29" text-anchor="middle" fill="#99510d">THE COMPLETE KIT</text>
   <g font-family="Impact, Arial Narrow, sans-serif" font-size="96" text-anchor="middle" fill="url(#copper)" filter="url(#shadow)">
-    <text x="529" y="190">Cosa trovi nel</text>
-    <text x="529" y="285">Kit Completo?</text>
+    <text x="529" y="190">What’s inside the</text>
+    <text x="529" y="285">Complete Kit?</text>
   </g>
   <rect x="160" y="305" width="738" height="3" fill="url(#rule)"/>
-  <text x="529" y="357" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#15110e">312 schede visive in 13 volumi.</text>
+  <text x="529" y="357" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#15110e">312 illustrated recipe cards across 13 volumes.</text>
   <g font-family="Arial, sans-serif" font-size="28" text-anchor="middle" fill="#17120f">
-    <text x="529" y="395">I cocktail citati sono solo alcuni esempi.</text>
-    <text x="529" y="428">Ogni volume contiene molte altre ricette.</text>
+    <text x="529" y="395">Cocktails shown are just a few examples.</text>
+    <text x="529" y="428">Each volume includes many more recipes.</text>
   </g>
   ${rowSvg}
 </svg>`;

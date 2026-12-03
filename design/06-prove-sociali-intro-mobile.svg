@@ -1,64 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="790" viewBox="0 0 720 790">
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rows = [
+  { title: 'CLASSICS TO GET STARTED', lines: ['Negroni, Old Fashioned, Dry Martini,', 'Manhattan, Daiquiri, and many more', 'classic cocktails to get started.'] },
+  { title: 'TIMELESS CLASSICS', lines: ['Sidecar, Aviation, Sazerac,', 'Boulevardier, French 75, and many more', 'timeless recipes.'] },
+  { title: 'BRAZILIAN COCKTAILS', lines: ['Caipirinha, Caipiroska, batida, Rabo', 'de Galo and many more Brazilian favorites.'] },
+  { title: 'CARIBBEAN COCKTAILS', lines: ['Mojito, Piña Colada, Mai Tai,', 'Hurricane and many more classics made with', 'rum and tropical fruit.'] },
+  { title: 'TIKI & TROPICAL FAVORITES', lines: ['Zombie, Painkiller, Jungle Bird, and many', 'more tiki cocktails with spices, fruit, and', 'rum.'] },
+  { title: 'TALL & BUBBLY DRINKS', lines: ['Gin and Tonic, Moscow Mule, Dark &', 'Stormy, Paloma, and more', 'tall and bubbly cocktails.'] },
+  { title: 'SPRITZES & APERITIFS', lines: ['Aperol Spritz, Campari Tonic,', 'Garibaldi, Hugo Spritz, and more', 'aperitifs.'] },
+  { title: 'SIGNATURE COCKTAILS', lines: ['Modern combinations featuring', 'creative ingredients, techniques, and', 'presentations to explore.'] },
+  { title: 'MODERN CLASSICS', lines: ['Penicillin, Paper Plane, Naked &', 'Famous and many more modern recipes.'] },
+  { title: 'CREAMY & COFFEE COCKTAILS', lines: ['Espresso Martini, White Russian,', 'Alexander, and more creamy', 'or coffee cocktails.'] },
+  { title: 'PARTY SHOTS', lines: ['B-52, Kamikaze, Lemon Drop, and many', 'shots for parties and', 'special occasions.'] },
+  { title: 'ZERO-PROOF COCKTAILS', lines: ['Virgin Mojitos, botanical NoGronis, and', 'many more alcohol-free favorites.'] },
+  { title: 'THE MODERN COLLECTION', lines: ['A rich collection of', 'contemporary recipes and fresh', 'takes on today’s cocktail', 'menu.'] },
+];
+
+const escapeXml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const firstRowY = 470;
+const rowHeight = 335;
+const height = firstRowY + rows.length * rowHeight + 25;
+
+const rowSvg = rows.map((row, index) => {
+  const y = firstRowY + index * rowHeight;
+  const imagePath = path.join(root, 'design', 'volumi', `vol-${String(index + 1).padStart(2, '0')}.png`);
+  const cover = fs.readFileSync(imagePath).toString('base64');
+  const lines = row.lines.map((line, lineIndex) =>
+    `<text x="370" y="${y + 183 + lineIndex * 38}">${escapeXml(line)}</text>`
+  ).join('\n');
+  return `
+    <ellipse cx="195" cy="${y + 158}" rx="165" ry="162" fill="#f6d5b9" opacity=".38"/>
+    <image x="70" y="${y}" width="250" height="320" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${cover}"/>
+    <rect x="365" y="${y + 62}" width="43" height="3" fill="#bd6914"/>
+    <text x="429" y="${y + 73}" font-family="Impact, Arial Narrow, sans-serif" font-size="28" fill="#985009">VOLUME ${String(index + 1).padStart(2, '0')}</text>
+    <text x="370" y="${y + 132}" font-family="Impact, Arial Narrow, sans-serif" font-size="38" fill="#17120f">${escapeXml(row.title)}</text>
+    <g font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#1d1712">${lines}</g>
+    <rect x="70" y="${y + 329}" width="918" height="2" fill="#ca8c5e" opacity=".28"/>`;
+}).join('\n');
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1058" height="${height}" viewBox="0 0 1058 ${height}">
   <defs>
     <linearGradient id="background" x2="0" y2="1">
-      <stop stop-color="#fbd9bc"/>
-      <stop offset=".56" stop-color="#ffead5"/>
-      <stop offset="1" stop-color="#f6e7da"/>
+      <stop stop-color="#fce0c8"/>
+      <stop offset=".5" stop-color="#ffead5"/>
+      <stop offset="1" stop-color="#fce5d0"/>
     </linearGradient>
-    <radialGradient id="glow">
-      <stop stop-color="#fff8eb" stop-opacity=".92"/>
-      <stop offset="1" stop-color="#fff8eb" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="copper" x2="0" y2="1">
-      <stop stop-color="#e78914"/>
-      <stop offset=".55" stop-color="#b45d07"/>
-      <stop offset="1" stop-color="#703400"/>
-    </linearGradient>
-    <linearGradient id="rule">
-      <stop stop-color="#a75008" stop-opacity="0"/>
-      <stop offset=".2" stop-color="#a75008"/>
-      <stop offset=".5" stop-color="#f5a526"/>
-      <stop offset=".8" stop-color="#a75008"/>
-      <stop offset="1" stop-color="#a75008" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="star" x2="0" y2="1">
-      <stop stop-color="#ffc651"/>
-      <stop offset="1" stop-color="#b9680c"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
-      <feOffset in="blur" dy="5" result="offset"/>
-      <feComponentTransfer in="offset" result="fade"><feFuncA type="linear" slope=".37"/></feComponentTransfer>
-      <feMerge><feMergeNode in="fade"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <g id="star-shape" fill="url(#star)" stroke="#9d570d" stroke-width=".7">
-      <path d="M23 1 29.2 15.3 44.8 16.7 33 27 36.6 42.2 23 34.4 9.4 42.2 13 27 1.2 16.7 16.8 15.3Z"/>
-    </g>
+    <linearGradient id="previousEdge"><stop stop-color="#fad8b6"/><stop offset=".5" stop-color="#fce7ce"/><stop offset="1" stop-color="#f9d6b2"/></linearGradient>
+    <linearGradient id="nextEdge"><stop stop-color="#fdd6b6"/><stop offset=".5" stop-color="#ffe5ce"/><stop offset="1" stop-color="#fbd5b2"/></linearGradient>
+    <linearGradient id="topFade" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+    <linearGradient id="bottomFade" x2="0" y2="1"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+    <mask id="topEdgeMask"><rect width="1058" height="150" fill="url(#topFade)"/></mask>
+    <mask id="bottomEdgeMask"><rect y="${height - 150}" width="1058" height="150" fill="url(#bottomFade)"/></mask>
+    <radialGradient id="glow"><stop stop-color="#fff5e9" stop-opacity=".65"/><stop offset="1" stop-color="#fff5e9" stop-opacity="0"/></radialGradient>
+    <linearGradient id="copper" x2="0" y2="1"><stop stop-color="#df8014"/><stop offset=".55" stop-color="#b25d09"/><stop offset="1" stop-color="#713300"/></linearGradient>
+    <linearGradient id="rule"><stop stop-color="#a75008" stop-opacity="0"/><stop offset=".18" stop-color="#a75008"/><stop offset=".5" stop-color="#f5a526"/><stop offset=".82" stop-color="#a75008"/><stop offset="1" stop-color="#a75008" stop-opacity="0"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/><feOffset in="blur" dy="5" result="offset"/><feComponentTransfer in="offset" result="fade"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="fade"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <rect width="720" height="790" fill="url(#background)"/>
-  <ellipse cx="360" cy="360" rx="380" ry="510" fill="url(#glow)"/>
-  <g font-family="Impact, Arial Narrow, sans-serif" font-size="79" text-anchor="middle" fill="url(#copper)" filter="url(#shadow)">
-    <text x="360" y="135">Cosa dicono</text>
-    <text x="360" y="224">del Kit Completo?</text>
+  <rect width="1058" height="${height}" fill="url(#background)"/>
+  <ellipse cx="529" cy="260" rx="550" ry="500" fill="url(#glow)"/>
+  <rect width="1058" height="150" fill="url(#previousEdge)" mask="url(#topEdgeMask)"/>
+  <rect y="${height - 150}" width="1058" height="150" fill="url(#nextEdge)" mask="url(#bottomEdgeMask)"/>
+  <text x="529" y="82" font-family="Impact, Arial Narrow, sans-serif" font-size="29" text-anchor="middle" fill="#99510d">THE COMPLETE KIT</text>
+  <g font-family="Impact, Arial Narrow, sans-serif" font-size="96" text-anchor="middle" fill="url(#copper)" filter="url(#shadow)">
+    <text x="529" y="190">What’s inside the</text>
+    <text x="529" y="285">Complete Kit?</text>
   </g>
-  <rect x="48" y="257" width="624" height="3" fill="url(#rule)"/>
-  <g fill="#26180f" font-family="Arial, sans-serif" font-size="33" text-anchor="middle">
-    <text x="360" y="320">Le schede visive e l'app,</text>
-    <text x="360" y="363">raccontate da chi le usa</text>
-    <text x="360" y="406">al banco.</text>
+  <rect x="160" y="305" width="738" height="3" fill="url(#rule)"/>
+  <text x="529" y="357" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#15110e">312 illustrated recipe cards across 13 volumes.</text>
+  <g font-family="Arial, sans-serif" font-size="28" text-anchor="middle" fill="#17120f">
+    <text x="529" y="395">Cocktails shown are just a few examples.</text>
+    <text x="529" y="428">Each volume includes many more recipes.</text>
   </g>
-  <rect x="71" y="446" width="578" height="98" rx="49" fill="#fff4e4" stroke="#fffaf0" stroke-width="3" filter="url(#shadow)"/>
-  <g transform="translate(112 474) scale(.86)">
-    <use href="#star-shape" x="0"/>
-    <use href="#star-shape" x="50"/>
-    <use href="#star-shape" x="100"/>
-    <use href="#star-shape" x="150"/>
-    <use href="#star-shape" x="200"/>
-  </g>
-  <text x="375" y="512" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#342013">4,9/5.0</text>
-  <g fill="#26180f" font-family="Arial, sans-serif" font-size="27" text-anchor="middle">
-    <text x="360" y="620">Oltre 2.400 baristi, mixologi e appassionati</text>
-    <text x="360" y="662">impegnati a preparare cocktail perfetti</text>
-    <text x="360" y="704">con la massima rapidità e precisione.</text>
-  </g>
-</svg>
+  ${rowSvg}
+</svg>`;
+
+const outputPath = path.join(root, 'design', '04-volumi.svg');
+fs.writeFileSync(outputPath, svg);
+console.log(`Generated ${outputPath} (${1058}x${height})`);
