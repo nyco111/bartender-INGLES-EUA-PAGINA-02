@@ -212,6 +212,21 @@
       margin-block-start: clamp(-32px, -3cqw, -12px);
       background: #f6e7da;
     }
+    .social-proof > .art-titled {
+      background: var(--reviews-intro-background);
+    }
+    .social-proof > .art-titled img {
+      mask-image: linear-gradient(transparent, #000 6cqw);
+    }
+    .preview-panel > .art-titled img {
+      mask-image: linear-gradient(transparent, #000 5cqw, #000 40cqw, transparent 51cqw);
+    }
+    .app-section__heading {
+      display: block;
+      width: min(100%, 820px);
+      height: auto;
+      margin-inline: auto;
+    }
     .social-proof picture { display: block; }
     .social-proof img { display: block; width: 100%; height: auto; }
     .art-join {
@@ -458,7 +473,7 @@
       background: var(--offer-background);
     }
     .bonus-guides img {
-      mask-image: linear-gradient(transparent 16.5cqw, #000 18cqw);
+      mask-image: linear-gradient(transparent, #000 3cqw);
     }
     .offer__checkout {
       display: flex;
@@ -733,12 +748,8 @@
         <div class="carousel__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
       </div>
     </section>
-    <section class="app-section" aria-labelledby="app-title" data-app-preview>
-      <header>
-        <p class="section-kicker">The Respectful Bartender app</p>
-        <h2 id="app-title" class="section-title">Your cocktail recipes <span class="section-title__accent">always within reach</span></h2>
-        <p class="app-section__intro">Search for a cocktail, open its illustrated card, and find your favorites right in the app.</p>
-      </header>
+    <section class="app-section" aria-label="Your cocktail recipes, always within reach" data-app-preview>
+      <img class="app-section__heading" src="assets/app/heading-en.webp" alt="The Respectful Bartender app. Your cocktail recipes, always within reach. Find a cocktail, open its illustrated recipe card, and save favorites in the app." width="960" height="726" loading="lazy" decoding="async">
       <div class="app-phone" aria-label="App preview on a phone">
         <div class="app-phone__screen">
           <img class="is-active" src="assets/app/01-ricettario.webp" alt="Cocktail recipe library" width="366" height="793" loading="lazy" decoding="async">
