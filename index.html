@@ -62,10 +62,93 @@
       letter-spacing: .025em;
       text-transform: uppercase;
     }
+    .art-titled { position: relative; }
     .art-titled picture, .art-titled img { display: block; width: 100%; height: auto; }
+    .art-title {
+      --art-fade-top: 2.6cqw;
+      --art-fade-bottom: 2.6cqw;
+      position: absolute;
+      inset: var(--art-start) 0 auto;
+      height: calc(var(--art-end) - var(--art-start));
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding-inline: 3%;
+      text-align: center;
+    }
+    .art-title::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--art-fade-top)) 0 calc(-1 * var(--art-fade-bottom));
+      background: var(--art-background, linear-gradient(90deg, #f9dabb, #ffead5 50%, #f9dabb));
+      mask-image: linear-gradient(transparent, #000 var(--art-fade-top), #000 calc(100% - var(--art-fade-bottom)), transparent);
+    }
+    .art-title > * { position: relative; }
+    .art-title--hero {
+      --art-start: 13.7cqw;
+      --art-end: 37cqw;
+      --art-fade-top: 1.4cqw;
+      --art-fade-bottom: .6cqw;
+      --heading-size: 10cqw;
+      --art-background: linear-gradient(90deg, #f8d8bd, #fcebdc 28%, #fef0e3 50%, #fceadd 72%, #f3ceb1);
+    }
+    .art-title--hero::before {
+      /* End the fade in the gap above the subtitle in the artwork. */
+      inset-block-end: 1cqw;
+    }
+    .art-title--pain {
+      --art-start: 9.8cqw;
+      --art-end: 20.2cqw;
+      --art-fade-bottom: 1.35cqw;
+      --heading-size: 7.1cqw;
+      --art-background: linear-gradient(90deg, #ffe5c2, #feedda 50%, #ffe6c1);
+    }
+    .art-title--benefits {
+      --art-start: 16cqw;
+      --art-end: 35cqw;
+      --art-fade-top: 1.5cqw;
+      --art-fade-bottom: 1.4cqw;
+      --heading-size: 7.7cqw;
+      --art-background: radial-gradient(ellipse at 50% 85%, #fceadb 10%, #fee4c9 62%, #fbd5b2);
+    }
     .volumes-panel { background: var(--preview-background); }
     .volumes-panel img {
       mask-image: linear-gradient(#000 calc(100% - 2.7cqw), transparent);
+    }
+    .art-title--volumes {
+      --art-start: 0cqw;
+      --art-end: 27.9cqw;
+      --art-fade-top: 0px;
+      --art-fade-bottom: 3cqw;
+      --art-background: linear-gradient(90deg, #ffe0c0, #fdddbd 5%, #fde6cc 25%, #fde8cf 50%, #fde6cc 75%, #fcdbb8 95%, #ffdfbb);
+      padding-top: 2cqw;
+    }
+    .art-title--preview {
+      --art-start: 2.6cqw;
+      --art-end: 30.5cqw;
+      --art-background: var(--preview-background);
+    }
+    .art-title--reviews {
+      --art-start: 7.1cqw;
+      --art-end: 28cqw;
+      --art-background: var(--reviews-intro-background);
+    }
+    .art-title--more {
+      --art-start: 3cqw;
+      --art-end: 29.2cqw;
+      --art-background: linear-gradient(#f4e7db, transparent 55%), radial-gradient(ellipse at 50% 90%, #fde8cf 15%, #fde6cc 55%, #ffdfbf);
+    }
+    .art-title--bonuses {
+      --art-start: 2.1cqw;
+      --art-end: 16.6cqw;
+      --heading-size: 6.25cqw;
+      --art-background: transparent;
+    }
+    .art-title--recap {
+      --art-start: 5.2cqw;
+      --art-end: 19.1cqw;
+      --heading-size: 6.05cqw;
+      --art-background: radial-gradient(ellipse at 50% 100%, #ffe9d1 10%, #f5d4b4 62%, #e9bf97);
     }
     .preview-panel {
       position: relative;
@@ -212,20 +295,9 @@
       margin-block-start: clamp(-32px, -3cqw, -12px);
       background: #f6e7da;
     }
-    .social-proof > .art-titled {
-      background: var(--reviews-intro-background);
-    }
+    .social-proof > .art-titled { background: var(--reviews-intro-background); }
     .social-proof > .art-titled img {
       mask-image: linear-gradient(transparent, #000 6cqw);
-    }
-    .preview-panel > .art-titled img {
-      mask-image: linear-gradient(transparent, #000 5cqw, #000 40cqw, transparent 51cqw);
-    }
-    .app-section__heading {
-      display: block;
-      width: min(100%, 820px);
-      height: auto;
-      margin-inline: auto;
     }
     .social-proof picture { display: block; }
     .social-proof img { display: block; width: 100%; height: auto; }
@@ -627,6 +699,11 @@
       .faq details::details-content { transition: none; }
     }
     @media (max-width: 600px) {
+      .art-title--reviews {
+        --art-start: 7.9cqw;
+        --art-end: 34.2cqw;
+        --heading-size: 9cqw;
+      }
       .guarantee h2 { max-width: 20ch; }
       .preview-panel { padding-bottom: 60%; }
       .carousel { top: 47.3vw; }
@@ -648,6 +725,7 @@
       .app-section__progress { bottom: auto; }
     }
     main picture.responsive-art { display: contents; }
+    .app-section__heading { display: block; width: min(100%, 820px); height: auto; margin-inline: auto; }
   </style>
 <script async src="https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7"></script><!-- genie:pixel:start -->
 <!-- Meta Pixel (rastreador próprio). Cole DEPOIS do código do tk.js. Se mudar IDs ou regras, gere e cole de novo. Purchase nunca sai do navegador: vem do servidor. -->
