@@ -62,90 +62,10 @@
       letter-spacing: .025em;
       text-transform: uppercase;
     }
-    .art-titled { position: relative; }
     .art-titled picture, .art-titled img { display: block; width: 100%; height: auto; }
-    .art-title {
-      --art-fade-top: 2.6cqw;
-      --art-fade-bottom: 2.6cqw;
-      position: absolute;
-      inset: var(--art-start) 0 auto;
-      height: calc(var(--art-end) - var(--art-start));
-      display: grid;
-      align-content: center;
-      justify-items: center;
-      padding-inline: 3%;
-      text-align: center;
-    }
-    .art-title::before {
-      content: "";
-      position: absolute;
-      inset: calc(-1 * var(--art-fade-top)) 0 calc(-1 * var(--art-fade-bottom));
-      background: var(--art-background, linear-gradient(90deg, #f9dabb, #ffead5 50%, #f9dabb));
-      z-index: 1;
-      mask-image: linear-gradient(transparent, #000 var(--art-fade-top), #000 calc(100% - var(--art-fade-bottom)), transparent);
-    }
-    .art-title > * { position: relative; z-index: 2; }
-    .art-title--hero {
-      --art-start: 8cqw;
-      --art-end: 34cqw;
-      --art-fade-top: 0px;
-      --art-fade-bottom: 0px;
-      --heading-size: 7.5cqw;
-      --art-background: linear-gradient(90deg, #f8d8bd, #fcebdc 28%, #fef0e3 50%, #fceadd 72%, #f3ceb1);
-    }
-    .art-title--pain {
-      --art-start: 10cqw;
-      --art-end: 19.6cqw;
-      --art-fade-bottom: 1.35cqw;
-      --heading-size: 7.1cqw;
-      --art-background: linear-gradient(90deg, #ffe5c2, #feedda 50%, #ffe6c1);
-    }
-    .art-title--benefits {
-      --art-start: 16cqw;
-      --art-end: 35cqw;
-      --art-fade-top: 1.5cqw;
-      --art-fade-bottom: 1.4cqw;
-      --heading-size: 7.7cqw;
-      --art-background: radial-gradient(ellipse at 50% 85%, #fceadb 10%, #fee4c9 62%, #fbd5b2);
-    }
     .volumes-panel { background: var(--preview-background); }
     .volumes-panel img {
       mask-image: linear-gradient(#000 calc(100% - 2.7cqw), transparent);
-    }
-    .art-title--volumes {
-      --art-start: 0cqw;
-      --art-end: 27.9cqw;
-      --art-fade-top: 0px;
-      --art-fade-bottom: 3cqw;
-      --art-background: linear-gradient(90deg, #ffe0c0, #fdddbd 5%, #fde6cc 25%, #fde8cf 50%, #fde6cc 75%, #fcdbb8 95%, #ffdfbb);
-      padding-top: 2cqw;
-    }
-    .art-title--preview {
-      --art-start: 2.6cqw;
-      --art-end: 30.5cqw;
-      --art-background: var(--preview-background);
-    }
-    .art-title--reviews {
-      --art-start: 7.1cqw;
-      --art-end: 28cqw;
-      --art-background: var(--reviews-intro-background);
-    }
-    .art-title--more {
-      --art-start: 3cqw;
-      --art-end: 29.2cqw;
-      --art-background: linear-gradient(#f4e7db, transparent 55%), radial-gradient(ellipse at 50% 90%, #fde8cf 15%, #fde6cc 55%, #ffdfbf);
-    }
-    .art-title--bonuses {
-      --art-start: 2.1cqw;
-      --art-end: 16.6cqw;
-      --heading-size: 6.25cqw;
-      --art-background: transparent;
-    }
-    .art-title--recap {
-      --art-start: 5.2cqw;
-      --art-end: 19.1cqw;
-      --heading-size: 6.05cqw;
-      --art-background: radial-gradient(ellipse at 50% 100%, #ffe9d1 10%, #f5d4b4 62%, #e9bf97);
     }
     .preview-panel {
       position: relative;
@@ -291,14 +211,6 @@
     .social-proof {
       margin-block-start: clamp(-32px, -3cqw, -12px);
       background: #f6e7da;
-    }
-    .social-proof .art-title--reviews { display: none; }
-    .social-proof .art-title--reviews {
-      --art-start: 2cqw;
-      --art-end: 35cqw;
-      --art-fade-top: 0px;
-      --art-fade-bottom: 0px;
-      background: var(--reviews-intro-background);
     }
     .social-proof picture { display: block; }
     .social-proof img { display: block; width: 100%; height: auto; }
@@ -700,11 +612,6 @@
       .faq details::details-content { transition: none; }
     }
     @media (max-width: 600px) {
-      .social-proof .art-title--reviews {
-        --art-start: 6cqw;
-        --art-end: 35cqw;
-        --heading-size: 8cqw;
-      }
       .guarantee h2 { max-width: 20ch; }
       .preview-panel { padding-bottom: 60%; }
       .carousel { top: 47.3vw; }
@@ -779,39 +686,22 @@
   <main aria-label="The Respectful Bartender Complete Kit">
     <div class="art-titled">
       <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/01-hero-480.avif 480w, assets/01-hero-800.avif 800w, assets/01-hero-1058.avif 1058w"><img src="assets/01-hero.webp" alt="The Respectful Bartender. Find the right cocktail recipe in seconds while you’re behind the bar." width="1058" height="1487" fetchpriority="high"></picture>
-      <header class="art-title art-title--hero">
-        <h1 class="section-title">312 illustrated cocktail cards <span class="section-title__accent">plus a recipe app</span></h1>
-      </header>
     </div>
     <div class="art-titled">
       <picture>
         <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-480.avif 480w, assets/02-dores-800.avif 800w, assets/02-dores-1058.avif 1058w">
-        <img src="assets/02-dores.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Real bar situations where the kit’s recipe cards can help." width="1058" height="2726">
+        <img src="assets/02-dores.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Checklist of bar situations where this kit can help, from learning drink recipes to choosing glassware." width="1058" height="2726">
       </picture>
-      <header class="art-title art-title--pain">
-        <h2 class="section-title section-title__accent">This kit is for you if…</h2>
-      </header>
     </div>
     <div class="art-titled">
-      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/03-beneficios-480.avif 480w, assets/03-beneficios-800.avif 800w, assets/03-beneficios-1058.avif 1058w"><img src="assets/03-beneficios.webp" alt="How the recipe cards can help you behind the bar." width="1058" height="1734" loading="lazy"></picture>
-      <header class="art-title art-title--benefits">
-        <h2 class="section-title">When an order comes in, you know <span class="section-title__accent">right where to find the recipe.</span></h2>
-      </header>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/03-beneficios-480.avif 480w, assets/03-beneficios-800.avif 800w, assets/03-beneficios-1058.avif 1058w"><img src="assets/03-beneficios.webp" alt="Illustrated recipe guide showing how to find a cocktail and follow its ingredients, measurements, and steps." width="1058" height="1734" loading="lazy"></picture>
     </div>
     <div class="art-titled volumes-panel">
       <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/04-volumi-480.avif 480w, assets/04-volumi-800.avif 800w, assets/04-volumi-1058.avif 1058w"><img src="assets/04-volumi.webp" alt="13 illustrated volumes with cocktail examples and descriptions." width="1058" height="4850" loading="lazy"></picture>
-      <header class="art-title art-title--volumes">
-        <p class="section-kicker">The Complete Kit</p>
-        <h2 class="section-title">What’s inside the <span class="section-title__accent">Complete Kit?</span></h2>
-      </header>
     </div>
     <section class="preview-panel" aria-label="Preview of the illustrated recipe cards">
       <div class="art-titled">
-        <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/05-anteprima-480.avif 480w, assets/05-anteprima-800.avif 800w, assets/05-anteprima-1058.avif 1058w"><img src="assets/05-anteprima.webp" alt="Ingredients, measurements, glassware, ice, and step-by-step instructions." width="1058" height="1250" loading="lazy"></picture>
-        <header class="art-title art-title--preview">
-          <p class="section-kicker">Recipe card preview</p>
-          <h2 class="section-title">Take a closer look <span class="section-title__accent">at the recipe cards</span></h2>
-        </header>
+        <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/05-anteprima-480.avif 480w, assets/05-anteprima-800.avif 800w, assets/05-anteprima-1058.avif 1058w"><img src="assets/05-anteprima.webp" alt="Recipe card preview with ingredients, measurements, glassware, ice, and step-by-step instructions." width="1058" height="1250" loading="lazy"></picture>
       </div>
       <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="20 cocktail recipe card examples">
         <div class="carousel__viewport">
@@ -893,11 +783,8 @@
           <source media="(max-width: 600px)" width="720" height="790" type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/06-prove-sociali-intro-mobile-480.avif 480w, assets/06-prove-sociali-intro-mobile-720.avif 720w">
           <source media="(max-width: 600px)" srcset="assets/06-prove-sociali-intro-mobile.webp" width="720" height="790">
           <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/06-prove-sociali-intro-480.avif 480w, assets/06-prove-sociali-intro-800.avif 800w, assets/06-prove-sociali-intro-1058.avif 1058w">
-        <img src="assets/06-prove-sociali-intro.webp" alt="Five stars. Rated 4.9 out of 5. Rated 4.9 out of 5 by 2,400+ bartenders, mixologists, and cocktail fans." width="1058" height="720" loading="lazy" decoding="async">
+        <img src="assets/06-prove-sociali-intro.webp" alt="5 stars. Rated 4.9 out of 5 by 2,400+ bartenders, mixologists, and cocktail fans." width="1058" height="720" loading="lazy" decoding="async">
         </picture>
-        <header class="art-title art-title--reviews">
-          <h2 class="section-title">What are people saying about the <span class="section-title__accent">Complete Kit?</span></h2>
-        </header>
       </div>
       <span class="art-join" style="--join-before: 3.5%" aria-hidden="true"></span>
       <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/01-prova-480.avif 480w, assets/social/01-prova-800.avif 800w, assets/social/01-prova-1058.avif 1058w"><img src="assets/social/01-prova.webp" alt="Tommaso says the app helps him check measurements while practicing. The recipe library is open on a laptop at the bar." width="1058" height="1058" loading="lazy" decoding="async"></picture>
@@ -914,10 +801,6 @@
     <section class="preview-panel preview-panel--more" aria-label="More cocktails in the kit">
       <div class="art-titled">
         <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/11-anteprima-extra-480.avif 480w, assets/11-anteprima-extra-800.avif 800w, assets/11-anteprima-extra-1058.avif 1058w"><img src="assets/11-anteprima-extra.webp" alt="See what’s inside. Browse 20 more cards from the collection of 312, from aperitifs to modern cocktails." width="1058" height="1250" loading="lazy" decoding="async"></picture>
-        <header class="art-title art-title--more">
-          <p class="section-kicker">More cocktails in the kit</p>
-          <h2 class="section-title">Want to see <span class="section-title__accent">more recipes?</span></h2>
-        </header>
       </div>
       <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="20 more cocktail recipe card examples">
         <div class="carousel__viewport">
@@ -951,7 +834,7 @@
     </section>
     <section class="guarantee" aria-labelledby="garanzia-title">
       <h2 id="garanzia-title" class="section-title">7-day money-back guarantee</h2>
-      <picture class="responsive-art"><source type="image/avif" sizes="min(74vw, 460px)" srcset="assets/09-garanzia-480.avif 480w, assets/09-garanzia-640.avif 640w"><img src="assets/09-garanzia.webp" alt="" width="640" height="628" loading="lazy" decoding="async"></picture>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(74vw, 460px)" srcset="assets/09-garanzia-480.avif 480w, assets/09-garanzia-640.avif 640w"><img src="assets/09-garanzia.webp" alt="Unconditional 7-day guarantee. 100% risk-free." width="640" height="628" loading="lazy" decoding="async"></picture>
       <p>If the Complete Kit isn’t right for you, request a <strong>full refund within 7 days</strong>. Visit the <a href="https://refund.hotmart.com/">Hotmart refund portal</a> with the transaction number from your confirmation email.</p>
     </section>
     <section class="offer" aria-label="Complete Kit offer">
@@ -959,6 +842,10 @@
         <h2 class="section-title">Get 312 cocktail recipes <span class="section-title__accent">with step-by-step instructions</span></h2>
         <p>Get instant access to 312 illustrated cocktail cards, the app, and 4 bonus guides for <strong>$19.99</strong>. Pay once, with no monthly or annual renewals.</p>
       </header>
+      <picture class="offer__art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-480.avif 480w, assets/08-offerta-800.avif 800w, assets/08-offerta-1058.avif 1058w">
+        <img src="assets/08-offerta.webp" alt="Complete Kit mockup with illustrated recipe cards, app access, and a limited-time offer." width="1058" height="1260" loading="lazy" decoding="async">
+      </picture>
       <p class="offer__today">Today’s offer</p>
       <p class="offer__price"><span class="offer__currency">$</span><span>19</span><span class="offer__cents">.99</span></p>
       <div class="offer__action">
@@ -972,23 +859,17 @@
         </a>
       </div>
     </section>
-    <section class="bonus-guides art-titled" aria-labelledby="bonus-title">
+    <section class="bonus-guides art-titled" aria-label="Four exclusive bonus guides">
       <picture>
         <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/07-guide-bonus-480.avif 480w, assets/07-guide-bonus-800.avif 800w, assets/07-guide-bonus-1058.avif 1058w">
         <img src="assets/07-guide-bonus.webp" alt="The Glassware Guide, The Smooth Shift, 20 Cocktails to Get Started, and Behind the Bar Conversations. Ask the bartender for a Daiquiri. The guest says, Sounds perfect!" width="1058" height="1468" loading="lazy" decoding="async">
       </picture>
-      <header class="art-title art-title--bonuses">
-        <h2 class="section-title" id="bonus-title">Get <span class="section-title__accent">4 exclusive bonus guides</span> with your purchase</h2>
-      </header>
     </section>
-    <section class="recap art-titled" aria-labelledby="recap-title">
+    <section class="recap art-titled" aria-label="What you get in the Complete Kit">
       <picture>
         <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/10-riepilogo-480.avif 480w, assets/10-riepilogo-800.avif 800w, assets/10-riepilogo-1058.avif 1058w">
         <img src="assets/10-riepilogo.webp" alt="312 illustrated cocktail cards across 13 volumes, app access to search recipes and save favorites, and four practical bonus guides. Get instant digital access after Hotmart confirms your purchase." width="1058" height="1072" loading="lazy" decoding="async">
       </picture>
-      <header class="art-title art-title--recap">
-        <h2 class="section-title" id="recap-title">Here’s what you get <span class="section-title__accent">in the Complete Kit</span></h2>
-      </header>
     </section>
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="faq__inner">
@@ -1033,6 +914,10 @@
         <h2 class="section-title">Get 312 cocktail recipes <span class="section-title__accent">with step-by-step instructions</span></h2>
         <p>Get instant access to 312 illustrated cocktail cards, the app, and 4 bonus guides for <strong>$19.99</strong>. Pay once, with no monthly or annual renewals.</p>
       </header>
+      <picture class="offer__art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-480.avif 480w, assets/08-offerta-800.avif 800w, assets/08-offerta-1058.avif 1058w">
+        <img src="assets/08-offerta.webp" alt="Complete Kit mockup with illustrated recipe cards, app access, and a limited-time offer." width="1058" height="1260" loading="lazy" decoding="async">
+      </picture>
       <p class="offer__today">Today’s offer</p>
       <p class="offer__price"><span class="offer__currency">$</span><span>19</span><span class="offer__cents">.99</span></p>
       <div class="offer__action">
