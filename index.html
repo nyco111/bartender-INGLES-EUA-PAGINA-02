@@ -566,7 +566,7 @@
       width: min(100%, 1058px);
       margin: 0 auto;
     }
-    .offer__combined-art { display: block; width: min(100%, 930px); margin: 0 auto -18px; }
+    .offer__art img { filter: drop-shadow(0 4px 3px rgb(75 42 23 / .2)); }
     .offer__comparison {
       margin: clamp(18px, 3cqw, 32px) auto 0;
       color: #982a1c;
@@ -1013,9 +1013,16 @@
       <p>If the Complete Kit isn’t right for you, request a <strong>full refund within 7 days</strong>. Visit the <a href="https://refund.hotmart.com/">Hotmart refund portal</a> with the transaction number from your confirmation email.</p>
     </section>
     <section class="offer" aria-label="Complete Kit offer">
-      <picture class="offer__combined-art">
-        <img src="assets/mobile-avif/offer-intro-combined-1056.avif" alt="Get the Complete Kit: 312 cocktail recipes explained step by step. Includes 312 visual recipe cards, the app, and 4 bonus guides for USD $19.99. Limited-time offer." width="1056" height="1360" loading="lazy" decoding="async" srcset="assets/mobile-avif/offer-intro-combined-480.avif 480w, assets/mobile-avif/offer-intro-combined-800.avif 800w, assets/mobile-avif/offer-intro-combined-1056.avif 1056w" sizes="min(100vw, 930px)">
+      <header class="offer__intro">
+        <h2 class="section-title">Get the Complete Kit <span class="section-title__accent">312 cocktail recipes, explained step by step</span></h2>
+        <p>Get all 312 visual recipe cards, the app, and 4 bonus guides for one payment of <strong data-offer-inline-price="">USD $19.99</strong>.</p>
+      </header>
+      <picture class="offer__art">
+
+        <img src="assets/mobile-avif/08-offerta-natural-1515.avif" alt="The Complete Kit collection with English visual recipe cards, bartender app access, and the Survival Manual Behind the Bar." width="1515" height="1038" loading="lazy" decoding="async" srcset="assets/mobile-avif/08-offerta-natural-480.avif 480w, assets/mobile-avif/08-offerta-natural-800.avif 800w, assets/mobile-avif/08-offerta-natural-1200.avif 1200w, assets/mobile-avif/08-offerta-natural-1515.avif 1515w" sizes="min(100vw, 1058px)">
       </picture>
+      <p class="offer__comparison">Limited-time offer</p>
+      <p class="offer__today">Today’s special offer <time data-offer-date="" datetime="2026-12-05">12/05/2026</time></p>
       <p class="offer__price" data-offer-price="" aria-label="USD $19.99"><span class="offer__currency" data-price-prefix="">USD $</span><span data-price-major="">19</span><span class="offer__cents" data-price-minor="">.99</span><span class="offer__currency offer__currency--suffix" data-price-suffix=""></span></p>
       <div class="offer__action">
         <a class="offer__checkout" href="https://pay.hotmart.com/B108557079V?checkoutMode=10">
