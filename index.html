@@ -412,18 +412,24 @@
       mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
     }
     .art-join--offer {
-      --join-bg: linear-gradient(90deg, #f5e2d1 0%, #f5e2d3 25%, #fbe6d3 50%, #f6e3d2 75%, #f7e0cc 100%);
-      --join-before: clamp(12px, 4cqw, 42px);
-      --join-after: clamp(280px, 90cqw, 952px);
-      height: clamp(12px, 3cqw, 32px);
+      --join-bg: linear-gradient(90deg, #efdfd4, #f3e2d6 50%, #eeded2);
+      --join-before: 4cqw;
+      height: 16cqw;
       background: var(--join-bg);
     }
     .art-join--offer::after {
-      /* Extend the warm transition without washing out the artwork text. */
-      background: linear-gradient(90deg, #efdfd4, #f3e2d6 50%, #eeded2);
-      top: -8cqw;
-      mix-blend-mode: multiply;
-      mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / .025) 6%, rgb(0 0 0 / .08) 16%, rgb(0 0 0 / .14) 30%, rgb(0 0 0 / .12) 44%, rgb(0 0 0 / .075) 60%, rgb(0 0 0 / .03) 76%, rgb(0 0 0 / .005) 92%, transparent 100%);
+      top: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #f5e2d1, #fbe6d3 50%, #f7e0cc);
+      mask-image: linear-gradient(transparent, rgb(0 0 0 / .1) 20%, rgb(0 0 0 / .5) 50%, rgb(0 0 0 / .9) 80%, #000);
+    }
+    .preview-panel--more .art-titled--more {
+      background: linear-gradient(90deg, #f5e2d1, #fbe6d3 50%, #f7e0cc);
+    }
+    .preview-panel--more .art-titled--more > img {
+      /* Blend only the empty margin above the lettering. */
+      mask-image: linear-gradient(to bottom, transparent, #000 3cqw);
     }
     .faq, .site-footer { font-family: Arial, sans-serif; }
     .faq {
