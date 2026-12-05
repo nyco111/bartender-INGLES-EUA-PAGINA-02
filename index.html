@@ -412,18 +412,18 @@
       mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
     }
     .art-join--offer {
-      --join-bg: linear-gradient(90deg, #efdfd4 0%, #f3e2d6 50%, #eeded2 100%);
+      --join-bg: linear-gradient(90deg, #f5e2d1 0%, #f5e2d3 25%, #fbe6d3 50%, #f6e3d2 75%, #f7e0cc 100%);
       --join-before: clamp(12px, 4cqw, 42px);
-      --join-after: clamp(170px, 52cqw, 550px);
+      --join-after: clamp(280px, 90cqw, 952px);
       height: clamp(12px, 3cqw, 32px);
       background: var(--join-bg);
     }
     .art-join--offer::after {
       /* Extend the warm transition without washing out the artwork text. */
       background: linear-gradient(90deg, #efdfd4, #f3e2d6 50%, #eeded2);
-      top: -4cqw;
+      top: -8cqw;
       mix-blend-mode: multiply;
-      mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .3) 23%, rgb(0 0 0 / .22) 43%, rgb(0 0 0 / .1) 64%, rgb(0 0 0 / .025) 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / .025) 6%, rgb(0 0 0 / .08) 16%, rgb(0 0 0 / .14) 30%, rgb(0 0 0 / .12) 44%, rgb(0 0 0 / .075) 60%, rgb(0 0 0 / .03) 76%, rgb(0 0 0 / .005) 92%, transparent 100%);
     }
     .faq, .site-footer { font-family: Arial, sans-serif; }
     .faq {
