@@ -355,6 +355,14 @@
     }
     .social-proof picture { display: block; }
     .social-proof img { display: block; width: 100%; height: auto; }
+    .social-proof > picture:last-child { position: relative; }
+    .social-proof > picture:last-child::after {
+      content: "";
+      position: absolute;
+      inset: 48% 0 0;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent, rgb(251 225 199 / .04) 45%, rgb(251 225 199 / .16) 80%, rgb(251 225 199 / .28));
+    }
     .art-join {
       display: block;
       position: relative;
@@ -414,7 +422,7 @@
     .art-join--offer {
       height: 0;
       --join-bg: linear-gradient(90deg, #f5e2d1, #f5e2d3 25%, #fbe6d3 50%, #f6e3d2 75%, #f7e0cc);
-      --join-before: 3cqw;
+      --join-before: 12cqw;
     }
     .art-join--offer::before {
       mask-image: linear-gradient(transparent, rgb(0 0 0 / .1) 20%, rgb(0 0 0 / .5) 50%, rgb(0 0 0 / .9) 80%, #000);
