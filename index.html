@@ -412,25 +412,12 @@
       mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
     }
     .art-join--offer {
-      --join-bg: linear-gradient(90deg, #efdfd4, #f3e2d6 50%, #eeded2);
-      --join-before: 4cqw;
-      height: 16cqw;
-      background: var(--join-bg);
+      height: 0;
+      --join-bg: linear-gradient(90deg, #e7d5c7, #e9d7c9, #e9d7c9, #e9d7cb, #e7d5c7);
+      --join-before: 2cqw;
     }
-    .art-join--offer::after {
-      top: 0;
-      height: 100%;
-      padding: 0;
-      background: linear-gradient(90deg, #f5e2d1, #fbe6d3 50%, #f7e0cc);
-      mask-image: linear-gradient(transparent, rgb(0 0 0 / .1) 20%, rgb(0 0 0 / .5) 50%, rgb(0 0 0 / .9) 80%, #000);
-    }
-    .preview-panel--more .art-titled--more {
-      background: linear-gradient(90deg, #f5e2d1, #fbe6d3 50%, #f7e0cc);
-    }
-    .preview-panel--more .art-titled--more > img {
-      /* Blend only the empty margin above the lettering. */
-      mask-image: linear-gradient(to bottom, transparent, #000 3cqw);
-    }
+    .art-join--offer::after { display: none; }
+    .preview-panel--more .art-titled--more > img { mask-image: none; }
     .faq, .site-footer { font-family: Arial, sans-serif; }
     .faq {
       position: relative;
@@ -990,7 +977,7 @@
     <span class="art-join art-join--offer" aria-hidden="true"></span>
     <section class="preview-panel preview-panel--more" aria-label="More cocktails in the kit">
       <div class="art-titled art-titled--more">
-        <img src="assets/mobile-avif/11-anteprima-extra-english-a4409a-1154.avif" alt="Other cocktails in the kit. Still want to see more? Browse 15 more examples from the kit’s 312 recipe cards, from aperitifs to modern cocktails." width="1154" height="1363" loading="lazy" decoding="async" srcset="assets/mobile-avif/11-anteprima-extra-english-a4409a-480.avif 480w, assets/mobile-avif/11-anteprima-extra-english-a4409a-800.avif 800w, assets/mobile-avif/11-anteprima-extra-english-a4409a-1154.avif 1154w" sizes="min(100vw, 1058px)">
+        <img src="assets/mobile-avif/11-more-recipes-soft-1154.avif" alt="Other cocktails in the kit. Still want to see more? Browse 15 more examples from the kit’s 312 recipe cards, from aperitifs to modern cocktails." width="1154" height="1363" loading="lazy" decoding="async" srcset="assets/mobile-avif/11-more-recipes-soft-480.avif 480w, assets/mobile-avif/11-more-recipes-soft-800.avif 800w, assets/mobile-avif/11-more-recipes-soft-1154.avif 1154w" sizes="min(100vw, 1058px)">
       </div>
       <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="15 more cocktail recipe card examples">
         <div class="carousel__viewport">
