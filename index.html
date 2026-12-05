@@ -87,6 +87,17 @@
       mask-image: linear-gradient(transparent, #000 24%, rgb(0 0 0 / .6) 48%, rgb(0 0 0 / .15) 75%, transparent);
     }
     .art-titled--pain { overflow: hidden; }
+    .art-titled--pain::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10cqw;
+      pointer-events: none;
+      background: linear-gradient(180deg, #fbd8bb 0%, rgb(251 216 187 / 0) 100%);
+    }
     .art-titled--pain picture { width: calc(100% + 2px); margin: -2px 0 0 -2px; }
     .art-titled--pain::after,
     .art-titled--bartender::before {
