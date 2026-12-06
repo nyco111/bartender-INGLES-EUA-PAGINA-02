@@ -28,19 +28,26 @@
       hide.textContent = 'html{visibility:hidden}';
       document.head.appendChild(hide);
       function show() { if (hide.parentNode) hide.parentNode.removeChild(hide); }
-      setTimeout(show, 2500);
-      fetch('https://ipapi.co/json/', { cache: 'no-store' })
+      var revealTimer = setTimeout(show, 2500);
+      function useCountry(country) {
+        if (!/^[A-Z]{2}$/.test(country || '')) { show(); return; }
+        window.__visitorCountry = country;
+        try { sessionStorage.setItem('visitor-country', country); } catch (e) {}
+        document.dispatchEvent(new Event('visitor-country-ready'));
+        clearTimeout(revealTimer);
+        if (country === 'BR') go(); else show();
+      }
+      try {
+        var cachedCountry = sessionStorage.getItem('visitor-country');
+        if (/^[A-Z]{2}$/.test(cachedCountry || '')) { useCountry(cachedCountry); return; }
+      } catch (e) {}
+      fetch('https://api.country.is/', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          window.__visitorCountry = d && d.country ? d.country : null;
-          document.dispatchEvent(new Event('visitor-country-ready'));
-          (window.__visitorCountry === 'BR') ? go() : show();
-        })
+        .then(function (d) { useCountry(d && d.country); })
         .catch(show);
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" as="image" imagesrcset="assets/mobile-avif/01-hero-hurricane-790c07-480.avif 480w, assets/mobile-avif/01-hero-hurricane-790c07-800.avif 800w, assets/mobile-avif/01-hero-hurricane-790c07-1058.avif 1058w" imagesizes="min(100vw, 1058px)" fetchpriority="high">
   <meta name="theme-color" content="#fce2ca">
   <meta name="description" content="The Respectful Bartender is a digital cocktail kit with 312 illustrated recipe cards across 13 volumes, plus an app and four practical guides.">
   <meta property="og:type" content="website">
@@ -924,7 +931,11 @@
 <body>
   <main aria-label="The Respectful Bartender Complete Kit">
     <div class="art-titled">
-      <img src="assets/mobile-avif/01-hero-hurricane-790c07-1058.avif" alt="The Respected Bartender: 312+ visual cocktail cards and app, Complete Kit with Hurricane cover." width="1058" height="1487" fetchpriority="high" srcset="assets/mobile-avif/01-hero-hurricane-790c07-480.avif 480w, assets/mobile-avif/01-hero-hurricane-790c07-800.avif 800w, assets/mobile-avif/01-hero-hurricane-790c07-1058.avif 1058w" sizes="min(100vw, 1058px)">
+      <picture>
+        <source media="(max-width: 800px)" srcset="assets/mobile-avif/01-hero-hurricane-790c07-480.avif 480w, assets/mobile-avif/01-hero-hurricane-790c07-800.avif 800w, assets/mobile-avif/01-hero-hurricane-790c07-1058.avif 1058w" sizes="100vw">
+        <source media="(min-width: 801px)" srcset="assets/mobile-avif/01-hero-hurricane-790c07-1058.avif">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="The Respected Bartender: 312+ visual cocktail cards and app, Complete Kit with Hurricane cover." width="1058" height="1487" fetchpriority="high">
+      </picture>
     </div>
     <div class="art-titled art-titled--pain">
       <picture>
