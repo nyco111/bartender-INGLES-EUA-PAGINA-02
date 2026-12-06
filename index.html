@@ -1402,18 +1402,26 @@
     })();
     (() => {
       const dates = document.querySelectorAll('[data-offer-date]');
-      const formatter = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      });
+      const dateLocales = {
+        US: 'en-US', GB: 'en-GB', CA: 'en-CA', AU: 'en-AU', NZ: 'en-NZ',
+        IE: 'en-IE', ZA: 'en-ZA', IN: 'en-IN', SG: 'en-SG', PH: 'en-PH',
+        NG: 'en-NG', GH: 'en-GH', KE: 'en-KE', PK: 'en-PK', JM: 'en-JM',
+        TT: 'en-TT', BZ: 'en-BZ', GY: 'en-GY', BS: 'en-BS', BB: 'en-BB',
+        MT: 'en-MT', FJ: 'en-FJ'
+      };
       const updateDate = () => {
+        const country = window.__visitorCountry;
+        const formatter = new Intl.DateTimeFormat(dateLocales[country] || 'en-US', {
+          timeZone: 'America/New_York',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        });
         const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
         const isoDate = `${parts.year}-${parts.month}-${parts.day}`;
-        const displayDate = `${parts.month}/${parts.day}/${parts.year}`;
+        const displayDate = formatter.format(new Date());
         dates.forEach(date => {
-          if (date.dateTime === isoDate) return;
+          if (date.dateTime === isoDate && date.textContent === displayDate) return;
           date.dateTime = isoDate;
           date.textContent = displayDate;
           date.hidden = false;
@@ -1422,6 +1430,7 @@
       updateDate();
       window.addEventListener('pageshow', updateDate);
       document.addEventListener('visibilitychange', updateDate);
+      document.addEventListener('visitor-country-ready', updateDate);
       window.setInterval(updateDate, 60_000);
     })();
     (() => {
