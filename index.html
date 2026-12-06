@@ -24,7 +24,11 @@
       setTimeout(show, 2500);
       fetch('https://ipapi.co/json/', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { (d && d.country === 'BR') ? go() : show(); })
+        .then(function (d) {
+          window.__visitorCountry = d && d.country ? d.country : null;
+          document.dispatchEvent(new Event('visitor-country-ready'));
+          (window.__visitorCountry === 'BR') ? go() : show();
+        })
         .catch(show);
     })();
   </script>
@@ -1419,6 +1423,53 @@
       window.addEventListener('pageshow', updateDate);
       document.addEventListener('visibilitychange', updateDate);
       window.setInterval(updateDate, 60_000);
+    })();
+    (() => {
+      const localPrices = {
+        US: ['USD $', '19.99'],
+        GB: ['£', '17.00'],
+        CA: ['C$', '33.60'],
+        AU: ['A$', '34.00'],
+        NZ: ['NZ$', '37.08'],
+        IE: ['€', '20.00'],
+        ZA: ['R ', '347.78'],
+        IN: ['₹ ', '1858.69'],
+        SG: ['S$', '25.88'],
+        PH: ['₱ ', '1279.16'],
+        NG: ['₦ ', '28630.00'],
+        GH: ['GH₵ ', '236.05'],
+        KE: ['KSh ', '2601.13'],
+        PK: ['PKR ', '5525.41'],
+        JM: ['J$', '3165.24'],
+        TT: ['TT$', '135.62'],
+        BZ: ['BZ$', '40.27'],
+        GY: ['G$', '4184.73'],
+        BS: ['BSD ', '19.99'],
+        BB: ['Bds$', '39.98'],
+        MT: ['€', '20.00'],
+        FJ: ['FJ$', '46.10']
+      };
+      function updatePrices() {
+        const offer = localPrices[window.__visitorCountry];
+        if (!offer) return;
+
+        const prefix = offer[0];
+        const [major, minor] = offer[1].split('.');
+        const formattedMajor = new Intl.NumberFormat('en-US').format(Number(major));
+        const displayPrice = `${prefix}${formattedMajor}.${minor}`;
+
+        document.querySelectorAll('[data-offer-inline-price]').forEach(node => {
+          node.textContent = displayPrice;
+        });
+        document.querySelectorAll('[data-offer-price]').forEach(node => {
+          node.querySelector('[data-price-prefix]').textContent = prefix;
+          node.querySelector('[data-price-major]').textContent = formattedMajor;
+          node.querySelector('[data-price-minor]').textContent = `.${minor}`;
+          node.setAttribute('aria-label', displayPrice);
+        });
+      }
+      updatePrices();
+      document.addEventListener('visitor-country-ready', updatePrices);
     })();
   </script>
 </body>
