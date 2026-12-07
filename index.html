@@ -122,6 +122,7 @@
       font-size: clamp(17px, 4vw, 27px);
       text-align: center;
     }
+    .hero-action .offer__checkout:active { filter: brightness(.88); }
     #offer-price { scroll-margin-top: 24px; }
     .art-titled { position: relative; }
     .art-titled picture, .art-titled img { display: block; width: 100%; height: auto; }
@@ -1541,7 +1542,7 @@
           window.scrollTo(0, start + distance * eased);
           if (progress < 1) requestAnimationFrame(step);
         }
-        requestAnimationFrame(step);
+        step(performance.now());
       });
     })();
   </script>
