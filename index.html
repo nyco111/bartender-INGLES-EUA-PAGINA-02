@@ -1531,7 +1531,7 @@
         const start = window.scrollY;
         const destination = price.getBoundingClientRect().top + start + 430;
         const distance = destination - start;
-        const duration = 1200;
+        const duration = 3000;
         const began = performance.now() - 1;
         function step(now) {
           const progress = Math.min((now - began) / duration, 1);
