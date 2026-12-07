@@ -107,6 +107,22 @@
       letter-spacing: .025em;
       text-transform: uppercase;
     }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    .hero-action {
+      padding: clamp(16px, 3vw, 30px) 4% clamp(24px, 4vw, 40px);
+      background: #fbd9bb;
+    }
+    .hero-action .offer__checkout {
+      width: min(100%, 560px);
+      min-height: clamp(86px, 10vw, 112px);
+      padding: 22px 20px;
+      font-size: clamp(17px, 4vw, 27px);
+      text-align: center;
+    }
+    #offer-price { scroll-margin-top: 24px; }
     .art-titled { position: relative; }
     .art-titled picture, .art-titled img { display: block; width: 100%; height: auto; }
     .art-titled--recipe-benefits > img { transform: translateY(-0.1px); }
@@ -936,6 +952,9 @@
         <source media="(min-width: 801px)" srcset="assets/mobile-avif/01-hero-hurricane-790c07-1058.avif">
         <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="The Respected Bartender: 312+ visual cocktail cards and app, Complete Kit with Hurricane cover." width="1058" height="1487" fetchpriority="high">
       </picture>
+      <div class="hero-action">
+        <a class="offer__checkout" href="#offer-price">SHOW ME THE COMPLETE KIT</a>
+      </div>
     </div>
     <div class="art-titled art-titled--pain">
       <picture>
@@ -1068,7 +1087,7 @@
         <div class="carousel__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
       </div>
     </section>
-    <section class="guarantee" aria-labelledby="garanzia-title">
+    <section id="offer-price" class="guarantee" aria-labelledby="garanzia-title">
       <h2 id="garanzia-title" class="section-title">7-day money-back guarantee</h2>
       <picture class="responsive-art"><img src="assets/mobile-avif/09-garanzia-2bdf87-640.avif" alt="Unconditional 7-day guarantee. 100% risk-free." width="640" height="628" loading="lazy" decoding="async" srcset="assets/mobile-avif/09-garanzia-2bdf87-480.avif 480w, assets/mobile-avif/09-garanzia-2bdf87-640.avif 640w" sizes="min(74vw, 460px)"></picture>
       <p>If the Complete Kit isn’t right for you, request a <strong>full refund within 7 days</strong>. Visit the <a href="https://refund.hotmart.com/">Hotmart refund portal</a> with the transaction number from your confirmation email.</p>
@@ -1497,6 +1516,33 @@
       }
       updatePrices();
       document.addEventListener('visitor-country-ready', updatePrices);
+    })();
+  </script>
+  <script>
+    (() => {
+      const offerLink = document.querySelector('.hero-action a[href="#offer-price"]');
+      const price = document.getElementById('offer-price');
+      if (!offerLink || !price) return;
+      offerLink.addEventListener('click', (event) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        event.preventDefault();
+        history.pushState(null, '', '#offer-price');
+        const start = window.scrollY;
+        const destination = price.getBoundingClientRect().top + start - 24;
+        const distance = destination - start;
+        const duration = 900;
+        let began;
+        function step(now) {
+          if (began === undefined) began = now;
+          const progress = Math.min((now - began) / duration, 1);
+          const eased = progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+          window.scrollTo(0, start + distance * eased);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
     })();
   </script>
 </body>
