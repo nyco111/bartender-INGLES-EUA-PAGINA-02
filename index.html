@@ -953,7 +953,7 @@ window.genieCountry = (() => {
 <script>
 (function () {
   const key = 'geniePrivacyV1', ttl = 180 * 86400000;
-  const text = ["Advertising cookies", "Can we use Meta cookies to see which ad brought you here?", "Details", "Genie and Meta use click and browser IDs to link visits and checkout clicks to ads. You can buy without accepting and change your choice in Privacy. We remember your choice for 180 days.", "Decline", "Accept", "Privacy", "Also let Microsoft Clarity analyse how I use this page."];
+  const text = ["Advertising cookies", "Can we use Meta cookies to see which ad brought you here?", "Details", "Genie and Meta use click and browser IDs to link visits and checkout clicks to ads, and share your purchase amount with Meta. We keep measuring even if you decline. You can change your choice in Privacy. We remember your choice for 180 days.", "Decline", "Accept", "Privacy", "Also let Microsoft Clarity analyse how I use this page."];
   const restricted = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO SJ GB UK GI AX GG IM JE GP GF MQ YT RE MF'.split(' '));
   // Use only fresh country data, never language, URL or a cached price region.
   function automatic(code) {
@@ -1041,8 +1041,10 @@ window.genieCountry = (() => {
         }
       }
       show(false);
-      if (active && (value==='no' || analytics !== (value==='both'))) return stop();
-      if (value==='no') clearIds(); else start(value==='both');
+      if (value==='no') { if (active && !analytics) return; if (active) return stop(); start(false); return; }
+      if (active && analytics === (value==='both')) return;
+      if (active) return stop();
+      start(value==='both');
     }
     get('#more').onclick = e => { const info=get('#info'); info.hidden=!info.hidden; e.currentTarget.setAttribute('aria-expanded', String(!info.hidden)); };
     manage.onclick = () => { show(true); get('#more').focus(); };
@@ -1059,8 +1061,8 @@ window.genieCountry = (() => {
     }
     show(!choice && !auto);
     extras.checked = choice==='both';
-    if (choice==='no') clearIds();
-    else if (choice || auto) start(choice==='both' && true);
+    if (choice==='both') start(true);
+    else if (choice || auto) start(false);
     window.addEventListener('storage', e => { if ((!e.key || e.key===key) && read()!==choice) active ? stop() : host.location.reload(); });
     window.addEventListener('pageshow', e => { if (e.persisted && read()!==choice) host.location.reload(); });
   }
