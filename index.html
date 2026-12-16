@@ -953,14 +953,10 @@ window.genieCountry = (() => {
 <script>
 (function () {
   const key = 'geniePrivacyV1', ttl = 180 * 86400000;
-  const text = ["Advertising cookies", "Can we use Meta cookies to see which ad brought you here?", "Details", "Genie and Meta use click and browser IDs to link visits and checkout clicks to ads, and share your purchase amount with Meta. We keep measuring even if you decline. You can change your choice in Privacy. We remember your choice for 180 days.", "Decline", "Accept", "Privacy", "Also let Microsoft Clarity analyse how I use this page."];
-  const restricted = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO SJ GB UK GI AX GG IM JE GP GF MQ YT RE MF'.split(' '));
+  const text = ["Advertising cookies","Can we use Meta cookies to see which ad brought you here?","Details","Genie and Meta use click and browser IDs to link visits and checkout clicks to ads, and share your purchase amount with Meta. We keep measuring even if you decline. You can change your choice in Privacy. We remember your choice for 180 days.","Decline","Accept","Privacy","Also let Microsoft Clarity analyse how I use this page."];
+  const restricted = new Set();
   // Use only fresh country data, never language, URL or a cached price region.
-  function automatic(code) {
-    if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code) || restricted.has(code)) return false;
-    try { return !!new Intl.DisplayNames(['en'], {type:'region', fallback:'none'}).of(code) && !/^(XX|ZZ|EU|UN|XA|XB|QO|EZ)$/.test(code); }
-    catch { return false; }
-  }
+  function automatic(code) { return false; }
   function read() {
     try {
       if (host.history.state?.genieDeny) return 'no';
@@ -1067,9 +1063,7 @@ window.genieCountry = (() => {
     window.addEventListener('pageshow', e => { if (e.persisted && read()!==choice) host.location.reload(); });
   }
   if (optOut) { clearIds(); return; }
-  if (choice) mount(false);
-  else Promise.race([window.genieCountry(),new Promise(resolve => setTimeout(resolve,2200,null))])
-    .then(data => mount(automatic(data?.country)), () => mount(false));
+  mount(false);
 })();
 </script>
 <noscript><style>img[data-src] { display: none; }</style></noscript>
